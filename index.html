@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OEG Digital Ecosystem - Marketing Proposal</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION (PAGE 1) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem 2rem;
+            background: radial-gradient(circle at center, #1e1b4b 0%, var(--bg-dark) 70%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .meta-info {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .meta-item strong {
+            color: var(--text-main);
+        }
+
+        /* --- SECTION GENERAL STYLES --- */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* --- ECOSYSTEM & TARGET TABS --- */
+        .tabs-container {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .tabs-menu {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.75rem 1.5rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .tab-content.active {
+                grid-template-columns: 1fr;
+            }
+            .tabs-menu {
+                flex-direction: column;
+            }
+        }
+
+        .content-features h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .feature-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* --- MARKETING GOALS --- */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .goal-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.3s;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* --- STRATEGY & REELS --- */
+        .strategy-box {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .reels-strategy {
+            background: linear-gradient(45deg, #4c1d95, #1e1b4b);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- EXECUTION SERVICES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--primary);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* --- ECOSYSTEM VISUAL FUNNEL --- */
+        .funnel-container {
+            margin-top: 3rem;
+            background: rgba(99, 102, 241, 0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px dashed var(--primary);
+        }
+
+        /* --- CLOSING & CONTACT --- */
+        .closing {
+            text-align: center;
+            background: linear-gradient(to bottom, var(--bg-dark), #020617);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: opacity 0.3s;
+            box-shadow: 0 5px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .cta-btn:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">OEG ECOSYSTEM</div>
+            <nav>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#platforms">Platforms</a></li>
+                    <li><a href="#goals">Goals</a></li>
+                    <li><a href="#strategy">Strategy</a></li>
+                    <li><a href="#execution">Execution</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE 1: HERO & EXECUTIVE OVERVIEW -->
+    <section class="hero" id="overview">
+        <div class="hero-content">
+            <div class="badge">Social Media Management & Marketing Strategy</div>
+            <h1>Building the <span>OEG Digital Ecosystem</span></h1>
+            <p>In today’s digital landscape, brands grow through strategic communication, emotional connection, and highly engaging content. The OEG ecosystem has strong potential to position itself as a modern digital brand that seamlessly combines education, student engagement, and professional business services.</p>
+            
+            <div class="meta-info">
+                <div class="meta-item">
+                    <span>Prepared By:</span>
+                    <strong>Rabab Ali</strong>
+                </div>
+                <div class="meta-item">
+                    <span>Instagram:</span>
+                    <strong>@media_masters_lb</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="opacity: 0.05;">
+
+    <!-- PAGE 1 & 2: MANAGED PLATFORMS & TARGET AUDIENCE -->
+    <section id="platforms">
+        <div class="section-title">
+            <h2>Managed Platforms & Target Audience</h2>
+            <p>Positioning OEG as a cohesive identity: Modern × Relatable × Professional</p>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-menu">
+                <button class="tab-btn active" onclick="switchTab(event, 'app')">OEG Expert Tutors App</button>
+                <button class="tab-btn" onclick="switchTab(event, 'game')">Our Easy Game</button>
+                <button class="tab-btn" onclick="switchTab(event, 'outsourcing')">OEG Outsourcing</button>
+            </div>
+
+            <!-- Tab 1 -->
+            <div id="app" class="tab-content active">
+                <div class="content-features">
+                    <h3>Educational & Academic Support Platform</h3>
+                    <p>Focused on delivering immediate educational value and helping students excel in their academic journey.</p>
+                    <ul class="feature-list">
+                        <li>Premium tutoring services & homework help</li>
+                        <li>Comprehensive academic support</li>
+                        <li>Strategic exam preparation</li>
+                    </ul>
+                </div>
+                <div class="content-features" style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Target Audience & Interests:</h4>
+                    <p>High school students, university students, and parents seeking structured academic support, study solutions, and productivity tools.</p>
+                </div>
+            </div>
+
+            <!-- Tab 2 -->
+            <div id="game" class="tab-content">
+                <div class="content-features">
+                    <h3>Student Engagement & Entertainment Hub</h3>
+                    <p>A youth-centric space crafted to produce highly relatable content that builds community loyalty.</p>
+                    <ul class="feature-list">
+                        <li>Highly relatable student humor & POV concepts</li>
+                        <li>Viral educational entertainment (Edutainment)</li>
+                        <li>Trend-based videos maximizing student engagement</li>
+                    </ul>
+                </div>
+                <div class="content-features" style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Target Audience & Interests:</h4>
+                    <p>Active student community, Gen-Z creators, and individuals looking for fast-paced, relatable school/university content and lifestyle trends.</p>
+                </div>
+            </div>
+
+            <!-- Tab 3 -->
+            <div id="outsourcing" class="tab-content">
+                <div class="content-features">
+                    <h3>Professional Services & Corporate Platform</h3>
+                    <p>A B2B corporate profile focused on high-level business outsourcing positioning and executive branding.</p>
+                    <ul class="feature-list">
+                        <li>Elite outsourcing services showcase</li>
+                        <li>Corporate authority positioning & professional branding</li>
+                        <li>Strategic lead generation & business growth insights</li>
+                    </ul>
+                </div>
+                <div class="content-features" style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Target Audience & Interests:</h4>
+                    <p>Business owners, startups, entrepreneurs, and established enterprises seeking optimization, productivity solutions, and outsourcing partnerships.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: MAIN MARKETING GOALS -->
+    <section id="goals" style="background: rgba(255,255,255,0.01);">
+        <div class="section-title">
+            <h2>Main Marketing Goals</h2>
+            <p>A data-driven roadmap to accelerate long-term digital authority</p>
+        </div>
+        <div class="goals-grid">
+            <div class="goal-card"><h4>Increase Brand Awareness</h4></div>
+            <div class="goal-card"><h4>Build Audience Trust & Credibility</h4></div>
+            <div class="goal-card"><h4>Improve Content Engagement Rates</h4></div>
+            <div class="goal-card"><h4>Expand Organic Reach & Visibility</h4></div>
+            <div class="goal-card"><h4>Drive App Downloads & Installs</h4></div>
+            <div class="goal-card"><h4>Generate Inquiries & Qualified Leads</h4></div>
+            <div class="goal-card"><h4>Build a Loyal Online Community</h4></div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: CONTENT & GROWTH STRATEGY -->
+    <section id="strategy">
+        <div class="section-title">
+            <h2>Content & Growth Strategy</h2>
+            <p>Creating performance-driven content that hooks attention and inspires action</p>
+        </div>
+
+        <div class="strategy-box">
+            <h3 style="color: var(--secondary); margin-bottom: 1rem;">Our Content Framework</h3>
+            <p>The content approach blends human-centered storytelling, viral marketing psychology, emotional hooks, and real-time trend adaptation. The core objective is to deliver content audiences genuinely enjoy watching, sharing, and interacting with daily.</p>
+        </div>
+
+        <div class="reels-strategy">
+            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">🎬 Viral Reels Strategy</h3>
+            <p>To optimize for short attention spans, our Reels strategy utilizes compelling visual/psychological hooks in the first few seconds, fast-paced precise editing, and trending audio. This approach maximizes watch time, triggers algorithm recommendation loops, and boosts organic discoverability.</p>
+        </div>
+    </section>
+
+    <!-- PAGE 4: EXECUTION & DIGITAL ECOSYSTEM STRATEGY -->
+    <section id="execution" style="background: rgba(255,255,255,0.01);">
+        <div class="section-title">
+            <h2>Monthly Services & Execution</h2>
+            <p>A full-stack, monthly management package tailored for consistent digital expansion</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Content Planning</h3>
+                <p>Monthly content calendars, campaign asset mapping, trend research, and detailed competitor analysis.</p>
+            </div>
+            <div class="service-card">
+                <h3>Instagram Content</h3>
+                <p>Developing Reel concepts, high-converting copy, engaging captions, interactive carousels, and story ideas.</p>
+            </div>
+            <div class="service-card">
+                <h3>Creative Direction</h3>
+                <p>Scriptwriting, visual video direction, dynamic editing guidance, and brand tone consistency management.</p>
+            </div>
+            <div class="service-card">
+                <h3>Growth Optimization</h3>
+                <p>Advanced hashtag strategies, continuous engagement optimization, performance tracking, and organic growth monitoring.</p>
+            </div>
+        </div>
+
+        <div class="funnel-container">
+            <h3>🔄 Cross-Platform Ecosystem Strategy</h3>
+            <p style="max-width: 800px; margin: 1rem auto 0 auto; color: var(--text-muted);">
+                Student-focused viral content on <strong>Our Easy Game</strong> captures mass audience attention → directs them seamlessly to <strong>OEG Expert Tutors</strong> services → while building ultimate authority and high-ticket B2B conversion through <strong>OEG Outsourcing</strong>.
+            </p>
+        </div>
+    </section>
+
+    <!-- PAGE 5: EXPECTED RESULTS & CLOSING -->
+    <section class="closing">
+        <div class="section-title">
+            <h2>Expected Results & Closing Vision</h2>
+            <p>Transforming social media feeds into a highly synchronized brand powerhouse</p>
+        </div>
+
+        <p style="max-width: 700px; margin: 0 auto 2rem auto; font-size: 1.2rem; font-style: italic;">
+            "The objective is not merely to manage social media profiles. The true vision is to construct a modern digital ecosystem capable of organic growth, industry influence, deep audience loyalty, and long-term brand equity."
+        </p>
+
+        <a href="https://instagram.com/media_masters_lb" target="_blank" class="cta-btn">Connect With Me on Instagram</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Crafted with expertise by <strong>Rabab Ali</strong> &copy; 2026</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR TABS INTERACTION -->
+    <script>
+        function switchTab(event, tabId) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
+
